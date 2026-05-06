@@ -1,58 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OoppsTracker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+OoppsTracker adalah sistem pelacakan internal kolaboratif yang dirancang khusus untuk memanajemen *bug* dan permintaan fitur (*feature requests*) dalam sebuah proyek pengembangan perangkat lunak. Dibangun dengan fokus pada kecepatan, efisiensi, dan antarmuka pengguna yang bersih dan profesional.
 
-## About Laravel
+## ✨ Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Antarmuka Profesional & Bersih**: Desain minimalis yang terinspirasi dari standar industri (seperti GitHub/Linear) tanpa elemen visual yang berlebihan.
+- **Light & Dark Mode**: Mendukung mode terang dan gelap secara penuh, dilengkapi dengan deteksi preferensi sistem otomatis.
+- **Interaksi Instan (AJAX)**: Pembuatan item baru, pembaruan status, dan penghapusan item dilakukan secara *real-time* dengan manipulasi DOM tanpa perlu memuat ulang halaman (*page reload*).
+- **Manajemen Kategori**: Pisahkan tiket berdasarkan jenisnya secara terstruktur: *Bug Report*, *Feature Update*, dan *New Feature*.
+- **Pelacakan Status**: Pantau progres setiap item dengan status *Pending*, *Active*, atau *Done*.
+- **Sistem Tagging**: Tambahkan label khusus (contoh: `backend`, `urgent`, `ui`) untuk mempermudah pencarian dan filterisasi.
+- **Lampiran File**: Dukungan untuk melampirkan file (gambar/dokumen) secara langsung ke dalam setiap laporan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Teknologi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend**: Laravel 11, PHP 8.x
+- **Database**: SQLite (Ringan dan tidak memerlukan konfigurasi server database tambahan)
+- **Frontend**: 
+  - Blade Templating Engine
+  - Tailwind CSS (via CDN untuk styling yang responsif dan modern)
+  - Alpine.js (Untuk manajemen *state* UI ringan seperti fitur *Dark Mode*)
+  - Vanilla JavaScript (Untuk fungsionalitas AJAX / Fetch API)
 
-## Learning Laravel
+## 🚀 Panduan Instalasi (Local Development)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Ikuti langkah-langkah di bawah ini untuk menjalankan proyek ini di mesin lokal Anda:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Clone repositori ini** (jika menggunakan Git) atau ekstrak folder ke dalam direktori *server* lokal Anda (misal: Laragon/XAMPP).
+   
+2. **Install Dependensi PHP**
+   Buka terminal di direktori proyek dan jalankan:
+   ```bash
+   composer install
+   ```
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+3. **Konfigurasi Environment**
+   Salin file konfigurasi bawaan dan sesuaikan pengaturan database (secara default sudah menggunakan SQLite):
+   ```bash
+   cp .env.example .env
+   ```
 
-## Agentic Development
+4. **Generate Application Key**
+   ```bash
+   php artisan key:generate
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+5. **Migrasi Database**
+   Buat struktur tabel otomatis ke dalam database SQLite:
+   ```bash
+   php artisan migrate
+   ```
 
-```bash
-composer require laravel/boost --dev
+6. **Link Folder Storage**
+   Wajib dijalankan agar file lampiran (gambar/dokumen) dapat diakses secara publik melalui web:
+   ```bash
+   php artisan storage:link
+   ```
 
-php artisan boost:install
-```
+7. **Jalankan Aplikasi**
+   Jika tidak menggunakan Laragon (yang memiliki auto-virtual host), jalankan server bawaan Laravel:
+   ```bash
+   php artisan serve
+   ```
+   Aplikasi sekarang dapat diakses melalui `http://localhost:8000` atau *host* lokal yang Anda atur.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+*Dikembangkan dengan Laravel untuk memastikan skalabilitas, keamanan, dan pemeliharaan kode yang terstruktur.*
